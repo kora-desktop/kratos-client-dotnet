@@ -84,7 +84,8 @@ namespace Ory.Kratos.Client.Model
         /// <param name="traits">Traits represent an identity&#39;s traits. The identity is able to create, modify, and delete traits in a self-service manner. The input will always be validated against the JSON Schema defined in &#x60;schema_url&#x60;. (required).</param>
         /// <param name="updatedAt">UpdatedAt is a helper struct field for gobuffalo.pop..</param>
         /// <param name="verifiableAddresses">VerifiableAddresses contains all the addresses that can be verified by the user..</param>
-        public KratosIdentity(DateTime createdAt = default(DateTime), Dictionary<string, KratosIdentityCredentials> credentials = default(Dictionary<string, KratosIdentityCredentials>), string id = default(string), Object metadataAdmin = default(Object), Object metadataPublic = default(Object), string organizationId = default(string), List<KratosRecoveryIdentityAddress> recoveryAddresses = default(List<KratosRecoveryIdentityAddress>), string schemaId = default(string), string schemaUrl = default(string), StateEnum? state = default(StateEnum?), DateTime stateChangedAt = default(DateTime), Object traits = default(Object), DateTime updatedAt = default(DateTime), List<KratosVerifiableIdentityAddress> verifiableAddresses = default(List<KratosVerifiableIdentityAddress>))
+        /// <param name="mfaRequired">Indicates whether multi-factor authentication (MFA) is required for the identity.</param> 
+        public KratosIdentity(DateTime createdAt = default(DateTime), Dictionary<string, KratosIdentityCredentials> credentials = default(Dictionary<string, KratosIdentityCredentials>), string id = default(string), Object metadataAdmin = default(Object), Object metadataPublic = default(Object), string organizationId = default(string), List<KratosRecoveryIdentityAddress> recoveryAddresses = default(List<KratosRecoveryIdentityAddress>), string schemaId = default(string), string schemaUrl = default(string), StateEnum? state = default(StateEnum?), DateTime stateChangedAt = default(DateTime), Object traits = default(Object), DateTime updatedAt = default(DateTime), List<KratosVerifiableIdentityAddress> verifiableAddresses = default(List<KratosVerifiableIdentityAddress>), bool mfaRequired = default(bool))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -121,6 +122,7 @@ namespace Ory.Kratos.Client.Model
             this.UpdatedAt = updatedAt;
             this.VerifiableAddresses = verifiableAddresses;
             this.AdditionalProperties = new Dictionary<string, object>();
+            this.MfaRequired = mfaRequired;
         }
 
         /// <summary>
@@ -219,6 +221,13 @@ namespace Ory.Kratos.Client.Model
         public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
+        /// Indicates whether multi-factor authentication (MFA) is required for the identity.
+        /// </summary>
+        /// <value>Indicates whether multi-factor authentication (MFA) is required for the identity.</value>
+        [DataMember(Name = "mfa_required", EmitDefaultValue = false)]
+        public bool MfaRequired { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -240,6 +249,7 @@ namespace Ory.Kratos.Client.Model
             sb.Append("  Traits: ").Append(Traits).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  VerifiableAddresses: ").Append(VerifiableAddresses).Append("\n");
+            sb.Append("  MfaRequired: ").Append(MfaRequired).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
