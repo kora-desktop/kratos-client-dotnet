@@ -13,6 +13,7 @@ ALLOWED_LICENSES=(
 	'Apache-2.0'
 	'(Apache-2.0 OR MPL-1.1)'
 	'Apache-2.0 AND MIT'
+	'(Apache-2.0 AND MIT)'
 	'Apache License, Version 2.0'
 	'Apache*'
 	'Artistic-2.0'
@@ -23,6 +24,7 @@ ALLOWED_LICENSES=(
 	'(BSD-2-Clause OR MIT OR Apache-2.0)'
 	'BSD-3-Clause'
 	'(BSD-3-Clause OR GPL-2.0)'
+	'BSD-3-Clause OR GPL-2.0-only'
 	'BSD-3-Clause OR MIT'
 	'(BSD-3-Clause AND Apache-2.0)'
 	'CC0-1.0'
@@ -62,6 +64,7 @@ APPROVED_MODULES=(
 	'github.com/ory/kratos-client-go'                                                     # Apache-2.0
 	'github.com/gobuffalo/github_flavored_markdown'                                       # MIT
 	'buffers@0.1.1'                                                                       # MIT: original source at http://github.com/substack/node-bufferlist is deleted but a fork at https://github.com/pkrumins/node-bufferlist/blob/master/LICENSE contains the original license by the original author (James Halliday)
+	'@mapbox/jsonlint-lines-primitives@2.0.2'                                             # MIT: https://github.com/tmcw/jsonlint
 	'https://github.com/iconify/iconify/packages/react'                                   # MIT: license is in root of monorepo at https://github.com/iconify/iconify/blob/main/license.txt
 	'github.com/gobuffalo/.*'                                                             # MIT: license is in root of monorepo at https://github.com/gobuffalo/github_flavored_markdown/blob/main/LICENSE
 	'github.com/ory-corp/cloud/.*'                                                        # Ory IP
@@ -80,6 +83,7 @@ APPROVED_MODULES=(
 	'@ory/keto-grpc-client.*'                                                             # Apache-2.0 - submodule of keto
 	'golden-fleece@1.0.9'                                                                 # MIT: https://github.com/Rich-Harris/golden-fleece/blob/master/LICENSE
 	'github.com/gogo/googleapis/.*'                                                       # Apache-2.0 https://github.com/gogo/googleapis/blob/master/LICENSE
+	'elkjs@0.12.1'                                                                        # EPL-2.0 (of EPL-2.0 OR GPL-3.0-or-later), used unmodified: https://github.com/kieler/elkjs/blob/0.12.1/LICENSE.md
 )
 
 # These lines in the output should be ignored (plain text, no regex).
